@@ -1,0 +1,31 @@
+# ── LLM + RAG ──────────────────────────────────────────────
+groq>=0.9.0
+langchain==0.2.16
+langchain-groq==0.1.9
+langchain-community==0.2.16
+chromadb==0.5.5
+sentence-transformers==3.0.1
+pypdf==4.3.1
+python-dotenv==1.0.1
+
+# ── Scraping + Automation ───────────────────────────────────
+selenium==4.24.0
+webdriver-manager==4.0.2
+undetected-chromedriver==3.5.5
+beautifulsoup4==4.12.3
+requests==2.32.3
+
+# ── Resume PDF Generation ───────────────────────────────────
+reportlab==4.2.2
+fpdf2==2.7.9
+
+# ── FastAPI Backend ─────────────────────────────────────────
+fastapi==0.112.0
+uvicorn==0.30.6
+python-multipart==0.0.9
+websockets==13.0
+aiofiles==24.1.0
+
+# ── Utilities ───────────────────────────────────────────────
+pandas==2.2.2
+schedule==1.2.2

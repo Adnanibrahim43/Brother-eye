@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Variables ───────────────────────────────────────── */
+:root {
+  --sidebar-width: 240px;
+  --topbar-height: 56px;
+  --transition: 0.15s ease;
+}
+
+/* ── Light mode tokens ───────────────────────────────────── */
+:root {
+  --bg:           #f8f8f8;
+  --surface:      #ffffff;
+  --surface-2:    #f3f3f3;
+  --border:       #e5e5e5;
+  --border-hover: #d0d0d0;
+  --text-primary:    #111111;
+  --text-secondary:  #555555;
+  --text-tertiary:   #888888;
+  --brand:        #6366f1;
+  --brand-hover:  #4f46e5;
+  --success:      #22c55e;
+  --warning:      #f59e0b;
+  --danger:       #ef4444;
+  --info:         #3b82f6;
+}
+
+/* ── Dark mode tokens ────────────────────────────────────── */
+.dark {
+  --bg:           #0f0f0f;
+  --surface:      #1a1a1a;
+  --surface-2:    #242424;
+  --border:       #2a2a2a;
+  --border-hover: #3a3a3a;
+  --text-primary:    #f0f0f0;
+  --text-secondary:  #a0a0a0;
+  --text-tertiary:   #666666;
+  --brand:        #818cf8;
+  --brand-hover:  #6366f1;
+  --success:      #4ade80;
+  --warning:      #fbbf24;
+  --danger:       #f87171;
+  --info:         #60a5fa;
+}
+
+/* ── Base styles ─────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  transition: background-color var(--transition), color var(--transition);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar styling ───────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+
+/* ── Reusable component classes ──────────────────────────── */
+@layer components {
+
+  /* Cards */
+  .card {
+    @apply rounded-xl border bg-[var(--surface)] border-[var(--border)];
+    @apply transition-all duration-150;
+  }
+
+  .card-hover {
+    @apply card hover:border-[var(--border-hover)] hover:shadow-md;
+    @apply cursor-pointer;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg text-sm font-medium text-white;
+    @apply bg-[var(--brand)] hover:bg-[var(--brand-hover)];
+    @apply transition-all duration-150 flex items-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 rounded-lg text-sm font-medium;
+    @apply bg-[var(--surface-2)] hover:bg-[var(--border)];
+    @apply text-[var(--text-primary)] border border-[var(--border)];
+    @apply transition-all duration-150 flex items-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply px-3 py-1.5 rounded-lg text-sm font-medium;
+    @apply text-[var(--text-secondary)] hover:text-[var(--text-primary)];
+    @apply hover:bg-[var(--surface-2)];
+    @apply transition-all duration-150 flex items-center gap-2;
+  }
+
+  .btn-danger {
+    @apply px-4 py-2 rounded-lg text-sm font-medium text-white;
+    @apply bg-red-500 hover:bg-red-600;
+    @apply transition-all duration-150 flex items-center gap-2;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full px-3 py-2 rounded-lg text-sm;
+    @apply bg-[var(--surface-2)] border border-[var(--border)];
+    @apply text-[var(--text-primary)] placeholder-[var(--text-tertiary)];
+    @apply focus:outline-none focus:border-[var(--brand)];
+    @apply transition-colors duration-150;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-green-500/10 text-green-600 dark:text-green-400;
+  }
+
+  .badge-warning {
+    @apply badge bg-yellow-500/10 text-yellow-600 dark:text-yellow-400;
+  }
+
+  .badge-danger {
+    @apply badge bg-red-500/10 text-red-500;
+  }
+
+  .badge-info {
+    @apply badge bg-blue-500/10 text-blue-600 dark:text-blue-400;
+  }
+
+  .badge-brand {
+    @apply badge bg-indigo-500/10 text-indigo-600 dark:text-indigo-400;
+  }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-sm;
+    @apply text-[var(--text-secondary)] hover:text-[var(--text-primary)];
+    @apply hover:bg-[var(--surface-2)] transition-all duration-150;
+    @apply cursor-pointer select-none;
+  }
+
+  .nav-item-active {
+    @apply nav-item text-[var(--text-primary)] bg-[var(--surface-2)];
+    @apply border border-[var(--border)];
+  }
+
+  /* Page layout */
+  .page-container {
+    @apply flex-1 overflow-auto p-6;
+    @apply animate-fade-in;
+  }
+
+  .page-header {
+    @apply mb-6;
+  }
+
+  .page-title {
+    @apply text-xl font-semibold text-[var(--text-primary)];
+  }
+
+  .page-subtitle {
+    @apply text-sm text-[var(--text-secondary)] mt-1;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-[var(--border)] my-4;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply card p-4 flex flex-col gap-1;
+  }
+
+  .stat-value {
+    @apply text-2xl font-semibold text-[var(--text-primary)];
+  }
+
+  .stat-label {
+    @apply text-xs text-[var(--text-secondary)] uppercase tracking-wide;
+  }
+}
+
+/* ── Keyframe animations ─────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease forwards;
+}
+
+/* ── Mobile responsive additions ────────────────────────── */
+
+/* Safe area for bottom nav on iOS */
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 8px);
+}
+
+/* Page container responsive padding */
+.page-container {
+  padding: 1rem;
+}
+
+@media (min-width: 768px) {
+  .page-container {
+    padding: 1.5rem;
+  }
+}
+
+/* Responsive card grids */
+@media (max-width: 640px) {
+  .grid-cols-3 { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
+  .grid-cols-2 { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
+}
+
+/* Tracker table — horizontal scroll on mobile */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Filter buttons wrap on mobile */
+@media (max-width: 640px) {
+  .filter-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
